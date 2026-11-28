@@ -1,5 +1,19 @@
 # Model card: subscriber churn score and retention targeting
 
+[Project overview](../README.md) · [Research and reproduction](README.md) · [Architecture](../docs/architecture.md) · [Recorded metrics](reports/metrics.json)
+
+## Model status and approval boundary
+
+**Status:** independent historical public-data analysis; not approved or deployed for live decisions. Report benchmarks are retained for reproducibility. Challenger recommendations are candidates for prospective validation, not release approvals.
+
+**Evidence boundary:** The random holdout does not test temporal generalization. Prior correction assumes stable class-conditional feature distributions and a known target prevalence.
+
+**Release acceptance:** Require contemporary billing labels and shadow scoring; evaluate calibration and top-decile lift, plus randomized incremental retention margin. The 2% monthly churn scenario is not observed.
+
+**Operational ownership:** a real deployment would require named business, data and model-risk owners, documented approval, monitoring and rollback. Thresholds below are proposed operating rules, not evidence that monitoring is running.
+
+---
+
 The churn score feeds the Power BI report's risk pages and retention simulator. It is built in `etl/build_data.py` and
 reproduced, challenged and extended in `ds/notebooks/`. Numbers below come from `ds/reports/metrics.json`, written by the
 notebooks.
@@ -8,11 +22,11 @@ notebooks.
 |---|---|
 | **Intended use** | Rank subscribers each month for a retention offer, and size the offer budget with prior-corrected expected value. Not for credit, pricing or any decision about an individual without human review. |
 | **Owner** | Mohamed Ayman (CVM data science) |
-| **Data** | Cell2Cell (Teradata Center for CRM, Duke University; academic use, not redistributed): 51,047 anonymised subscribers of a US wireless carrier, one snapshot. Churners are over-sampled (28.8% vs an assumed 2% a month in a real base). All subscribers have at least 6 months of tenure. |
+| **Data** | Cell2Cell (Teradata Center for CRM, Duke University; academic use, not redistributed): 51,047 anonymised subscribers of a US wireless carrier, one snapshot. Churners are over-sampled (28.8% vs an illustrative 2% monthly population assumption). All subscribers have at least 6 months of tenure. |
 | **Target** | Churned in the window after the usage, billing and care snapshot. |
 | **Features** | Production: 23 fields covering usage and revenue, usage change, network quality (dropped, blocked and unanswered calls), care and retention contacts, tenure, handset age, price and type, active lines and credit rating. Challenger: those plus 13 behavioural fields and 12 engineered ratios (usage change relative to own usage, overage share, revenue per minute, dropped calls per call, care calls per 100 calls). No age, marital status, occupation or household data. |
 | **Design** | The ETL's stratified random 70/30 split (seed 42): 35,732 training and 15,315 hold-out subscribers. With no dates in the data, out-of-time validation is impossible. Model choice uses 3-fold CV inside the training data; the hold-out is used once. |
-| **Production model** | `HistGradientBoostingClassifier` (400 iterations, learning rate 0.04, 31 leaves, 100 rows per leaf, L2 2.0; sklearn's automatic early stopping is active at this size). |
+| **Report benchmark** | `HistGradientBoostingClassifier` (400 iterations, learning rate 0.04, 31 leaves, 100 rows per leaf, L2 2.0; sklearn's automatic early stopping is active at this size). |
 
 ## Performance on the hold-out (15,315 subscribers, 28.8% churn)
 
@@ -29,7 +43,7 @@ pipeline +0.051 (+0.043 to +0.060); logistic pipeline vs published logistic +0.0
 model metric (`data/model_metrics.csv`) is reproduced exactly and asserted in notebook 02.
 
 **Champion/challenger finding.** The tuned LightGBM is better and is recommended after one month of shadow scoring. The
-published numbers stay as the production record until then. Linear models are not competitive on this data.
+published numbers stay as the published report record until then. Linear models are not competitive on this data.
 
 **AUC in context.** An AUC around 0.67 is in line with what is usually reported for Cell2Cell. No single field separates
 churners (best single-feature AUC 0.57), and the learning curve adds only 0.007 over the last 40% of training rows.
