@@ -46,13 +46,22 @@ More: [correlation](figures/01-correlation.png), [model comparison](figures/02-m
 
 ## Reproduce
 
-Install the CI dependencies first with `python -m pip install -r requirements-ci.txt` (includes Ruff, pytest, LightGBM and Optuna). The notebook-specific dependencies and commands follow. Record the exact environment and raw-data version when reproducing results.
+Use Python 3.12 in a clean virtual environment. The [research requirements](../requirements-research.txt) include the CI, notebook and report-rebuild dependencies. They are not a version lock; record the resolved environment and raw-data version for each reproduction run.
+
+```bash
+python -m venv .venv
+# Activate .venv: source .venv/bin/activate (macOS/Linux), or .venv\\Scripts\\Activate.ps1 (PowerShell)
+python -m pip install -r requirements-research.txt
+python -m pip freeze > environment-local.txt
+python -m pytest -q
+```
+
+Keep `environment-local.txt` local unless intentionally publishing a reviewed, reproducible environment snapshot. The commands below assume the virtual environment is active.
 
 Cell2Cell is distributed for academic use and is not redistributed. Download `cell2celltrain.csv` into `.raw/` (see the
 top of `etl/build_data.py`), then from the repo root:
 
 ```bash
-pip install pandas numpy scikit-learn scipy statsmodels lightgbm optuna shap matplotlib jupytext nbconvert ipykernel
 python etl/build_data.py                         # data/*.csv for the report
 python -m jupytext --set-kernel python3 --to ipynb --execute ds/notebooks/01_eda.py
 python -m jupytext --set-kernel python3 --to ipynb --execute ds/notebooks/02_churn_model.py
