@@ -1,4 +1,4 @@
-# Telecom Churn & Subscriber Value
+# Telecom Retention Optimization | Churn & Customer Value
 
 [![ci](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml)
 
@@ -8,12 +8,22 @@ How a mobile operator's CVM team decides who gets a retention offer: churn drive
 
 ![Subscriber base](docs/img/01-subscriber-base.png)
 
+## Decision context
+
+Allocate retention budget by expected incremental value rather than churn probability alone.
+
+**Evidence boundary:** The 2% monthly churn rate is an illustrative assumption, not an observed population estimate. Save rate and intervention costs are scenario inputs, not causal results.
+
+**Release gate:** Require a randomized retention holdout, verify current base rate and calibration, and monitor incremental margin and contact fatigue.
+
+This is an independent public-data case study, not a deployed client system. See the [architecture and reproducibility guide](docs/architecture.md) and the [model card](ds/model_card.md).
+
 ## What the data says
 
 - Churn peaks at 12-17 months in service, when contracts end, and on handsets 18+ months old (34% vs 23% on new handsets).
 - Customers who call the retention team churn at 45% vs 28%: a symptom, not a cure.
 - Ranking by revenue at risk finds 58% of lost revenue in the top 30% of the base, vs 44% when ranking by churn risk.
-- On the modelling sample, the simulator's defaults ($25 offer, 20% save rate) return $234K net. The sample over-represents churners (29%); reweighted to a realistic 2% monthly churn rate, the same campaign loses about $80K, and only a smaller offer aimed at positive expected value pays ([notebook 03](ds/notebooks/03_retention_economics.ipynb)). Measure the save rate in a test before scaling.
+- On the modelling sample, the simulator's defaults ($25 offer, 20% save rate) return $234K net. The sample over-represents churners (29%); reweighted to an illustrative 2% monthly churn rate, the same campaign loses about $80K, and only a smaller offer aimed at positive expected value pays ([notebook 03](ds/notebooks/03_retention_economics.ipynb)). Measure the save rate in a test before scaling.
 
 ## Pages
 
@@ -70,6 +80,16 @@ python build/report.py        # writes the PBIR report
 ```
 
 The report and model are generated from code (`build/`, using a shared design toolkit), so every visual, measure and page is reviewable in a diff.
+
+## Engineering checks
+
+```bash
+python -m pip install -r requirements-ci.txt
+ruff check ds tests
+pytest -q
+```
+
+These synthetic-data checks do not regenerate the datasets, execute all research notebooks, or validate the Power BI report in Desktop. For the full data-science workflow, follow [ds/README.md](ds/README.md).
 
 ## Limitations
 
