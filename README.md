@@ -2,17 +2,17 @@
 
 **Churn prediction and retention economics** · Telecom / Customer Intelligence
 
-[![ci](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://github.com/ayman-stat)
+[![ci](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
 
-Ranking subscribers by risk versus expected value and sizing a retention offer budget.
+**Business question:** Which subscribers should get a retention offer, and at what offer cost does the campaign still pay?
 
 | Dataset / evidence | Scale or validation | Headline result |
 | :--- | :--- | :--- |
 | 51,047 subscribers | 0.682 challenger AUC | 58% revenue-at-risk capture in top 30% |
 
-**Decision takeaway:** A $25 offer can lose money under a 2% illustrative monthly churn assumption; validate the save rate in a randomized test before scaling.
+**Recommendation:** A $25 offer can lose money under a 2% illustrative monthly churn assumption; validate the save rate in a randomized test before scaling.
 
-> Independent public-data case study. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates; no client deployment is claimed.
+> **Evidence type: public data.** Cell2Cell (Teradata Center for CRM, Duke University): 51,047 anonymised subscribers of a US wireless carrier, with churners over-represented. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates. No client or employer data is used, and no deployment is claimed.
 
 [![Subscriber base — report preview](docs/img/01-subscriber-base.png)](docs/img/01-subscriber-base.png)
 
@@ -121,4 +121,8 @@ These synthetic-data checks do not regenerate the datasets, execute all research
 - [Card Portfolio & Risk](https://github.com/ayman-stat/powerbi-card-portfolio-risk): Payments / cards / credit risk
 
 ---
-Mohamed Ayman, Senior Data Scientist  ·  [Portfolio](https://mohamedaymanstat.vercel.app)  ·  [GitHub](https://github.com/ayman-stat)  ·  [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/)
+## Work with me
+
+Mohamed Ayman, Senior Data Scientist: customer analytics, experimentation and applied statistics. Open to senior roles (remote, or relocating to KSA, UAE or Qatar), part-time contracts and scoped projects.
+
+[Portfolio](https://mohamedaymanstat.vercel.app) · [CV (PDF)](https://mohamedaymanstat.vercel.app/resume.pdf) · [Freelance services](https://mohamedaymanstat.vercel.app/freelance) · [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/) · [GitHub](https://github.com/ayman-stat)
